@@ -1,8 +1,8 @@
-import { useMutation } from "convex/react";
-import { api, type Id } from "@/lib/api";
+import type { Id } from "@/lib/api";
 import type { Vote } from "@/lib/vote/types.ts";
-import { useUser } from "@/lib/use-user";
 import { Toggle } from "@/components/ui/toggle";
+import { voteValues } from "@/lib/vote/constants";
+import { useVote } from "@/lib/vote/use-vote";
 
 export function VoteToggles({
   entryId,
@@ -51,34 +51,3 @@ function VoteToggle({
     </Toggle>
   );
 }
-
-function useVote(entryId: Id<"entry">) {
-  const user = useUser();
-  const mutate = useMutation(api.entry.vote);
-
-  return (value: number | string) =>
-    mutate({
-      entryId,
-      value: "" + value,
-      userId: user.id,
-      userName: user.name,
-    });
-}
-
-export const voteValues = [
-  "-",
-  0,
-  1,
-  2,
-  3,
-  5,
-  8,
-  13,
-  21,
-  34,
-  55,
-  89,
-  144,
-  "∞",
-  "☕",
-] as const;

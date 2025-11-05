@@ -2,6 +2,14 @@ import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { partial } from "convex-helpers/validators";
 
+function getVoteValue(
+  vote: { value: string; userId: string },
+  isRevealed: boolean,
+  currentUserId: string,
+) {
+  return isRevealed || vote.userId === currentUserId ? vote.value : undefined;
+}
+
 export const list = query({
   args: { roomId: v.id("room") },
   handler: (ctx, args) =>
@@ -37,7 +45,7 @@ export const get = query({
       ...entry,
       votes: votes.map((v) => ({
         ...v,
-        value: entry.revealed || v.userId == args.userId ? v.value : undefined,
+        value: getVoteValue(v, entry.revealed, args.userId),
       })),
       room,
     };
